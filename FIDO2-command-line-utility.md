@@ -103,6 +103,129 @@ A<< (0177+2) (37ms) 00AC0183665532465F5632684649444F5F325F306C4649444F5F325F315F
 SCardDisconnect("ACS ACR1252 Dual Reader", true) tx:24/rx:161 in 410ms
 ```
 
+
+## Make a credential
+Use `-m`/`--makeCredential`. It takes an optional parameter in the form of `user@domain`. By default the username part is hashed with SHA-256 to get the user ID. Domain is used as RP ID. They can be specified independently with `--domain <relying party>` and `--uid <uid in hex>`
+
+Here's an example to make a resident credential, store associated public key into `lisa-pubkey.txt` and credential ID into `lisa-credential.txt`
+```
+$ fido2 -m lisa@example.com -rk -debug -pubkey lisa-pubkey.txt -credential lisa-credential.txt -pin 123456
+>> authenticatorClientPIN
+{
+  pinProtocol : 1,
+  subCommand : 2
+}
+<< CTAP1_ERR_SUCCESS
+{
+  keyAgreement : {
+    1 : 2,
+    3 : -25,
+    -1 : 1,
+    -2 : "32 5190fb983a8fb6edffee074347418577675b640988abbfa667f1dad5cc3ad7e8",
+    -3 : "32 eefe2d4a784ed62e0789ee7ae4b7b6fc7a20227a80cee9a9558c6de496e3a2b8"
+  }
+}
+>> authenticatorClientPIN
+{
+  pinProtocol : 1,
+  subCommand : 5,
+  keyAgreement : {
+    1 : 2,
+    3 : -25,
+    -1 : 1,
+    -2 : "32 7f46abfd7bd3d29eb175dac6ac9b4d8cdb704b3470f739c92956904db17cf7de",
+    -3 : "32 9b69c51d2d670161ff08eb16169b91dbac6ec837ce069baeb5c30d6c69ba23c8"
+  },
+  pinHashEnc : "16 138997a4e89f5bb82010cec097fc0d8e"
+}
+<< CTAP1_ERR_SUCCESS
+{
+  pinToken : "32 eebbd6b5d192b47c6e506397d8bdc386c7f92c104466113698fad43c4cddae2d"
+}
+>> authenticatorMakeCredential
+{
+  clientDataHash : "32 1edc30ad6ea2033bc83473dbd4c2641c5d946371b0ad4c28bd056ed2e5f2a9fb",
+  rp : {
+    id : "example.com",
+    name : "example.com"
+  },
+  user : {
+    id : "32 d84fe7e07bedb227cffff10009151d96fc944f6a1bd37cff60e8e4626a1eb1c3",
+    name : "lisa"
+  },
+  pubKeyCredParams : [ {
+    alg : -7,
+    type : "public-key"
+  } ],
+  options : {
+    rk : true
+  },
+  pinAuth : "16 e69fbd4fb86742167f19a62c5e912a32",
+  pinProtocol : 1
+}
+Are you there? Make touch!
+<< CTAP1_ERR_SUCCESS
+{
+  fmt : "packed",
+  authData : "180 a379a6f6eeafb9a55e378c118034e2751e682fab9f2d30ab13d2125586ce19474500000002ee882879721c491397753dfcce97072a0030c7d3e1113a1d7e908bec9b23e556bfc249b59c82cbb25d431bc15fa97cd0e5b6422e8ebaa6b577d769caa12544d8dd23a5010203262001215820c7d3e1113a1d7e908bec9b23e5e87cc3c3a483c7e465a192c61f8f6e93dd85e32258203c22ca7e59aae37480a16efe499518900127e03344b5694dd4d2628872ab1bae",
+  attStmt : {
+    alg : -7,
+    sig : "72 30460221009a4c808445bd2f05048d0487799e090992c3e1d073a3857887bf16f4562d27c4022100b92ec6f69cd09b61b1c7622d2988808ec35dd1ec6d2d943d98ab3a4c8bc44b0c",
+    x5c : [ "733 308202d9308201c1a003020102020900defb7d43e133925a300d06092a864886f70d01010b0500302e312c302a0603550403132359756269636f2055324620526f6f742043412053657269616c203435373230303633313020170d3134303830313030303030305a180f32303530303930343030303030305a306f310b300906035504061302534531123010060355040a0c0959756269636f20414231223020060355040b0c1941757468656e74696361746f72204174746573746174696f6e3128302606035504030c1f59756269636f205532462045452053657269616c20313133323332393935303059301306072a8648ce3d020106082a8648ce3d03010703420004cc75603d960c924b9f41f8883cfe6d5aec2096480a67407b4cae0c6dc5224cbdcf445c2e53a3cbaf2f6883b6c63f404039751b2d915f12b71c881069df146e8aa38181307f3013060a2b0601040182c40a0d0104050403050403302206092b0601040182c40a020415312e332e362e312e342e312e34313438322e312e373013060b2b0601040182e51c0201010404030205203021060b2b0601040182e51c01010404120410ee882879721c491397753dfcce97072a300c0603551d130101ff04023000300d06092a864886f70d01010b05000382010100476dcc1ebbcaac543b25ed04c674598b063e9b9b94aa3a8fcd015c555a46a504a6f92c9d69c9f89c0782dbc7e9e03629ba4d6eee68e77602ad8a1e265a053647275632d2e8cec3df4597a3c747e33461b96bb4a72944b8677813bf9b528ad82419d87dffd1f67a1f24fc37eb23a9b9ac4566e5a6624c6fa48eeb13ba4b448a30d788ce066fc30c39dfc478506612945a187a5065025281eb1d8ce35d9dceb7b8cedd8036a724ba807cdcc2c682386a396ecf7be374a578c7bcf22a5dd277e67faa88ff1bea99d1161b1f2c7049b3ad4811fd163d4e2e242af82cfd7c1110f14a447dc6d434c3d5b88a5d75647e1c0e2dd3c56f45ec35f1e959c2349207c1f482" ]
+  }
+}
+{
+  rpIdHash : "a379a6f6eeafb9a55e378c118034e2751e682fab9f2d30ab13d2125586ce1947",
+  flags : [ "UP", "AT" ],
+  counter : 2,
+  attestation : {
+    aaguid : "ee882879-721c-4913-9775-3dfcce97072a",
+    credentialID : "c7d3e1113a1d7e908bec9b23e556bfc249b59c82cbb25d431bc15fa97cd0e5b6422e8ebaa6b577d769caa12544d8dd23",
+    publicKey : {
+      crv : "P-256",
+      kty : "EC",
+      x : "c7d3e1113a1d7e908bec9b23e5e87cc3c3a483c7e465a192c61f8f6e93dd85e3",
+      y : "3c22ca7e59aae37480a16efe499518900127e03344b5694dd4d2628872ab1bae"
+    }
+  }
+}
+```
+
+## Get assertion with credential
+Use `-g`/`--getAssertion`. Specify the public key with `-pubkey <pubkey file or key in hex>` to verify the assertion. 
+
+```
+$ fido2 -g lisa@example.com -debug -pubkey lisa-pubkey.txt
+>> authenticatorGetAssertion
+{
+  rpId : "example.com",
+  clientDataHash : "32 91bcca732c5babf113a658603f4f9b4446e0bf63915f645e2d08c4d103356bcd",
+  options : {
+    up : true
+  }
+}
+Are you there? Make touch!
+<< CTAP1_ERR_SUCCESS
+{
+  credential : {
+    id : "48 c7d3e1113a1d7e908bec9b23e556bfc249b59c82cbb25d431bc15fa97cd0e5b6422e8ebaa6b577d769caa12544d8dd23",
+    type : "public-key"
+  },
+  authData : "37 a379a6f6eeafb9a55e378c118034e2751e682fab9f2d30ab13d2125586ce1947010000000d",
+  signature : "71 30450221008c303a094518ca2a1ee3448aa6718e2e0a15c35b9ccf198a5da360ac50e8949a02204e17f8f4b0bad2b7c5df2ed8a0150bf871c5a04d147e1ed55a69cde3c78f7243",
+  publicKeyCredentialUserEntity : {
+    id : "32 d84fe7e07bedb227cffff10009151d96fc944f6a1bd37cff60e8e4626a1eb1c3"
+  }
+}
+Authenticator data: 
+{
+  rpIdHash : "a379a6f6eeafb9a55e378c118034e2751e682fab9f2d30ab13d2125586ce1947",
+  flags : [ "UP" ],
+  counter : 13
+}
+Verified OK
+```
+
 ## Available commands
 ```
 $ fido --help                                                                                                                                                               
