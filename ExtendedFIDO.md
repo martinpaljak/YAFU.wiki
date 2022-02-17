@@ -6,6 +6,8 @@ When a standard FIDO authenticator has a fixed state (set of properties) and beh
 
 Rules - which can be dynamically updated during the lifecycle of the authenticator - affect both credential registration and credential use. A single list of rules is checked against a first match, and those rules affect the way the authenticator behaves. A match-all rule is always present at the end of the list and defines the default behaviour of the authenticator.
 
+
+Example:
 ```
 - *.mycompany.com: pin=required,attestation=enterprise
 - *.mypartnercompany.com: attestation=standard
@@ -13,10 +15,10 @@ Rules - which can be dynamically updated during the lifecycle of the authenticat
 - *: allowed=false
 ```
 
-This way all RP-s in your own company get a possibly personal attestation certificate and will require a PIN code for all assertions, Google properties get standard self-attestation and use on other relying parties is not allowed with this authenticator.
+This way all RP-s in your own company get a possibly personal attestation certificate and will require a PIN code for all assertions, Google properties get standard self-attestation and use on other websites is not allowed with this authenticator.
 
 ## X-FIDO features
-- Attestation - different attestations can be provisioned for an authenticator
+- Attestation - different attestations can be provisioned and enforced for an authenticator
   - "enterprise" - much like traditional X509 certificate with user details
   - "standard" - carries information about the company or device batch, but not user details
   - "self" - standard CTAP2 self-attestation with the per-RP
