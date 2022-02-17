@@ -26,8 +26,8 @@ This way all RP-s in your own company get a possibly personal attestation certif
   - authenticators can be pre-personalized on-demand like traditional X509 smart cards, with pre-provisioned X509 certificate with user details for attestation. This allows to continue to use your existing X509 infrastructure with much better support from browser vendors than traditional smart cards.
 - Flexible PIN handling
   - Standard FIDO tokens assume that either a PIN is unset or PIN is set and available to RP. X-FIDO makes this configurable.
-  - "required" - true: PIN is required for all operations, even if UV not requested by RP
-  - "disabled" - true: PIN is not required, even if UV requested by RP and PIN is set
+  - "required" - true: PIN is required for all operations, even if user verificatiion not requested by RP
+  - "disabled" - true: PIN is not required, even if user verification requested by RP and PIN is set
 - Disabling RP-s
   - "allowed" - disable registering new credentials and also disable use of existing credentials
 - Enforcing resident keys (discoverable credentials)
