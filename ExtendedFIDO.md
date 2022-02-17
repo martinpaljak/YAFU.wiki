@@ -4,7 +4,7 @@ A traditional FIDO2 (aka WebAuthn) authenticator can be described as "user contr
 ## X-FIDO core: rules
 When a standard FIDO authenticator has a fixed state (set of properties) and behaves the same way irrelevant of the Relying Party, X-FIDO adds rules that change the behaviour of the authenticator based on the relying party. Standard enterprise style access control applies to those rules - what has been set by the administrator, can not be changed by the user.
 
-Rules - which can be dynamically updated during the lifecycle of the authenticator - affect both credential registration and credential use. A single list of rules is checked against a first match, and those rules affect the way the authenticator behaves. A match-all rule is always present at the end of the list and defines the default behaviour of the authenticator.
+Rules - which can be dynamically updated during the lifecycle of the authenticator - affect both credential registration and credential use. A single list of rules is checked against a first match, and those rules affect the way the authenticator features behave. A match-all rule is always present at the end of the list and defines the default behaviour of the authenticator.
 
 
 Example:
