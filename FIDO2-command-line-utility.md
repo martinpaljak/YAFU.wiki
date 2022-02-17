@@ -1,4 +1,4 @@
-# Working with CTAP2 devices from command line
+# Working with FIDO2/CTAP2 devices from command line
 
 > alias fido2="java -jar ~/Downloads/fido2.jar"
 
