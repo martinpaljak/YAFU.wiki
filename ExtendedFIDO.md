@@ -21,7 +21,7 @@ This way all RP-s in your own company get a possibly personal attestation certif
   - "standard" - carries information about the company or device batch, but not user details
   - "self" - standard CTAP2 self-attestation with the per-RP
 - Dynamic provisioning
-  - authenticators can be personalized like traditional X509 smart cards, with pre-provisioned X509 certificate for attestation
+  - authenticators can be pre-personalized on-demand like traditional X509 smart cards, with pre-provisioned X509 certificate with user details for attestation. This allows to continue to use your existing X509 infrastructure with much better support from browser vendors than traditional smart cards.
 - Flexible PIN handling
   - Standard FIDO tokens assume that either a PIN is unset or PIN is set and available to RP. X-FIDO makes this configurable.
   - "required" - true: PIN is required for all operations, even if UV not requested by RP
