@@ -11,11 +11,11 @@ Example:
 ```
 - *.mycompany.com: pin=required,attestation=enterprise
 - *.mypartnercompany.com: attestation=standard
-- *.google.com: attestation=self
+- *.google.com: attestation=self,resident=true
 - *: allowed=false
 ```
 
-This way all RP-s in your own company get a possibly personal attestation certificate and will require a PIN code for all assertions, Google properties get standard self-attestation and use on other websites is not allowed with this authenticator.
+This way all RP-s in your own company get a possibly personal attestation certificate and will require a PIN code for all assertions, Google properties get standard self-attestation (a record is created in authenticator even if not requested by Google) and use on other websites is not allowed with this authenticator.
 
 ## X-FIDO features
 - Attestation - different attestations can be provisioned and enforced for an authenticator
