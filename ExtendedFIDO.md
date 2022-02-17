@@ -20,7 +20,7 @@ This way all RP-s in your own company get a possibly personal attestation certif
 ## X-FIDO features
 - Attestation - different attestations can be provisioned and enforced for an authenticator
   - "enterprise" - much like traditional X509 certificate with user details
-  - "standard" - carries information about the company or device batch, but not user details
+  - "device" - carries information about the company or device batch, but not user details
   - "self" - standard CTAP2 self-attestation with the anonymous per-RP key
 - Dynamic provisioning
   - authenticators can be pre-personalized on-demand like traditional X509 smart cards, with pre-provisioned X509 certificate with user details for attestation. This allows to continue to use your existing X509 infrastructure with much better support from browser vendors than traditional smart cards.
