@@ -1,0 +1,40 @@
+# X-FIDO aka Extended FIDO
+A traditional FIDO authenticator can be described as "user controlled device with fixed behaviour, where relying party defines the desired tuning of the supported features and where authenticator owner can override certain things". X-FIDO authenticator changes this by adding more traditional "enterprise administration" features, similar to group policy on Windows. Think of this as [CTAP2 Enterprise Attestation](https://fidoalliance.org/specs/fido-v2.1-rd-20210309/#sctn-feature-descriptions-enterp-attstn) and other related CTAP2 features on steroids.
+
+## X-FIDO core: rules
+When a standard FIDO authenticator has a fixed state (set of properties) and behaves the same way irrelevant of the Relying Party, X-FIDO adds rules that change the behaviour of the authenticator based on the relying party. Standard enterprise style access control applies to those rules - what has been set by the administrator, can not be changed by the user.
+
+Rules - which can be dynamically updated during the lifecycle of the authenticator - affect both credential registration and credential use. A single list of rules is checked against a first match, and those rules affect the way the authenticator behaves. A match-all rule is always present at the end of the list and defines the default behaviour of the authenticator.
+
+```
+- *.mycompany.com: pin=required,attestation=enterprise
+- *.mypartnercompany.com: attestation=standard
+- *.google.com: attestation=self
+- *: allowed=false
+```
+
+This way all RP-s in your own company get a possibly personal attestation certificate and will require a PIN code for all assertions, Google properties get standard self-attestation and use on other relying parties is not allowed with this authenticator.
+
+## X-FIDO features
+- Attestation - different attestations can be provisioned for an authenticator
+  - "enterprise" - much like traditional X509 certificate with user details
+  - "standard" - carries information about the company or device batch, but not user details
+  - "self" - standard CTAP2 self-attestation with the per-RP
+- Dynamic provisioning
+  - authenticators can be personalized like traditional X509 smart cards, with pre-provisioned X509 certificate for attestation
+- Flexible PIN handling
+  - Standard FIDO tokens assume that either a PIN is unset or PIN is set and available to RP. X-FIDO makes this configurable.
+  - "required" - true: PIN is required for all operations, even if UV not requested by RP
+  - "disabled" - true: PIN is not required, even if UV requested by RP and PIN is set
+- Disabling RP-s
+  - "allowed" - disable registering new credentials and also disable use of existing credentials
+- Enforcing resident keys (discoverable credentials)
+  - Standard FIDO authenticators (according to CTAP2 specification) MAY store a key even if "rk" option is not set, without further specification
+  - "resident" - true: a credential record is created even if "rk" is not requested by relying party. false: "rk" option is actively rejected for a relying party
+- Admin role with secure remote management
+  - All X-FIDO rules and commands can be executed centrally, over authenticated secure channel
+  - Administrator can listing and modify all of rules and credentials on the device.
+  - Credentials have usage counters, visible to administrator
+- PIN policy - define requirements for the structure of PIN
+  - CTAP2.1 allows to shorten the minimal PIN length
+  - X-FIDO allows to fine-tune the requirements for the authenticator PIN code like a standard password policy, enforced by the device itself
