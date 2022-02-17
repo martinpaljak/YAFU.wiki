@@ -1,0 +1,12 @@
+# FIDO2 JavaCard applet and toolkit
+- FIDO2/CTAP2 utility for command line
+  - easy to use, UNIX style, like [GlobalPlatformPro](https://github.com/martinpaljak/GlobalPlatformPro)
+- FIDO2/CTAP2 Java library
+  - Support for NFC (PC/SC) and HID (USB) transports
+  - Flexible command creation and wire protocol debugging helpers
+  - like libfido2, but in Java :)
+  - Supports working with [[X-FIDO]] management commands
+- U2F/FIDO2 JavaCard applet with secp256r1 keys support
+  - NFC
+  - X-FIDO ([[ExtendedFIDO]]) features
+  - _WIP: HID interface support on a USB JavaCard token from XXX_
