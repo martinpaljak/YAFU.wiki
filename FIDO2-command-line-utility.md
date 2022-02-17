@@ -225,7 +225,15 @@ Authenticator data:
 }
 Verified OK
 ```
+## List credentials stored in authenticator (discoverable / resident keys) NB! FIDO_2_1_PRE style
+Use `-l`/`--list`. Requires PIN.
 
+Example (-debug omitted for brevity):
+```
+$ fido2 -l -pin 123456                                  
+Found 1 credentials, 24 slots remaining:
+- lisa@example.com
+```
 ## Available commands
 ```
 $ fido --help                                                                                                                                                               
