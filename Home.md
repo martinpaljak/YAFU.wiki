@@ -9,4 +9,4 @@
 - U2F/FIDO2 JavaCard applet with secp256r1 keys support
   - Usable with any NFC phone (iPhone, Android)
   - X-FIDO ([[ExtendedFIDO]]) features
-  - _WIP: HID interface support on a USB JavaCard token from <undisclosed vendor>_
+  - _WIP: HID interface support on a USB JavaCard token from &lt;undisclosed vendor&gt;_
