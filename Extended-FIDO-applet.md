@@ -4,7 +4,7 @@
 - Supports `U2F`, `FIDO_2_0`, parts of `FIDO_2_1_PRE` and parts of `FIDO_2_1` over NFC (ISO-14443-A)
 - [hmac-secret](https://fidoalliance.org/specs/fido-v2.0-rd-20180702/fido-client-to-authenticator-protocol-v2.0-rd-20180702.html#sctn-hmac-secret-extension), [credProtect](https://fidoalliance.org/specs/fido-v2.1-rd-20210309/#sctn-credProtect-extension) and [credentialMgmtPreview](https://fidoalliance.org/specs/fido-v2.1-rd-20210309/#prototypeAuthenticatorCredentialManagement)
 - Targets JavaCard 3.0.1+
- - G&D SmartCafe Expert 7.0, NXP JCOP3 SECID, others
+  - G&D SmartCafe Expert 7.0, NXP JCOP3 SECID, others
 
 ## X-FIDO commands
 To allow listing and setting different options of the authenticator, proprietary vendor commands on top of standard FIDO2 interface are defined. Like FIDO2/CTAP2 it makes use of CBOR for command framing, but unlike CTAP2 uses human-readable CBOR messages with strings as keys, for easy integration with CBOR command generation JSON/CBOR libraries (like jackson-dataformat-cbor).
