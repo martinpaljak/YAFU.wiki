@@ -7,7 +7,7 @@
   - flexible CTAP2 command creation and wire protocol debugging helpers
   - like [libfido2](https://github.com/Yubico/libfido2), but in Java 1.8+ :)
   - supports working with [[X-FIDO|ExtendedFIDO]] management commands
-- U2F/FIDO2 JavaCard applet with secp256r1 keys support
+- U2F/FIDO2 [[JavaCard applet|Extended FIDO applet]] with secp256r1 keys support
   - usable with any NFC phone (iPhone, Android)
   - X-FIDO ([[ExtendedFIDO]]) features
   - _WIP: HID interface support on a USB JavaCard token from &lt;undisclosed vendor&gt;_
