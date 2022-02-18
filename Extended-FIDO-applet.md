@@ -16,7 +16,7 @@ Managed FIDO application defines two vendor commands (see https://fidoalliance.o
 
 When sent via NFC, the command framing is according to [CTAP2 8.2.4.1](https://fidoalliance.org/specs/fido-v2.0-rd-20180702/fido-client-to-authenticator-protocol-v2.0-rd-20180702.html#nfc-command-framing) and look like the following:
 
-#### CBOR command APDU
+### CBOR command APDU
 
 ```
 CLA=0x80
@@ -29,7 +29,7 @@ DATA[1..N]=CBOR encoding of a command
 LE=0x00
 ```
 
-#### XCBOR command APDU
+### XCBOR command APDU
 ```
 CLA=0x80
 INS=0x10
@@ -42,14 +42,15 @@ DATA[2..4]=0x01 0x58 0x20 # CBOR map with entry 1: containing "byte string" type
 DATA[5..N]=AES-256(sessionKey, nonce, CBOR encoding of a command)
 LE=0x00
 ```
-#### Proprietary command response
+### Proprietary command response
 According to [8.2.4.2 of CTAP2](https://fidoalliance.org/specs/fido-v2.0-rd-20180702/fido-client-to-authenticator-protocol-v2.0-rd-20180702.html#nfc-response-framing):
 
 ```<CTAP2 error code> || <CBOR encoding of response data, if any> || 0x9000```
 
+#### General notes
 All commands are designed to fit in a non-extended APDU frames, thus SHOULD be sent without extended length conventions.
 
-For every managedXCBOR command-response pair, the payload and response must be AES256-CBC encrypted with the the computed `sessionKey`, where IV of the command is increased for every command and response. To prevent replay attacks, the expected IV is randomly set for every new session key (returned `"nonce"`) . If a command requires authentication, it has to be sent with the XCBOR method, or CTAP2_ERR_OPERATION_DENIED is returned.
+For every managedXCBOR command-response pair, the payload and response must be AES256-CBC encrypted with the the computed `sessionKey`, where IV of the command is increased for every command and response. To prevent replay attacks, the expected IV (like SSC, Secure Sequence Counter) is randomly set for every new session key (card returned `"nonce"`) . If a command requires authentication, it has to be sent with the XCBOR method, or `CTAP2_ERR_OPERATION_DENIED` is returned.
 
 Commands and responses for XCBOR command are framed as single-element map (CBOR encoding `0xA1` following with the byte string length according to CBOR) containing a byte string, to be compatible with CTAP2 requirement of both command and response payloads to be valid CBOR maps. Management commands are lenient in their parsing: both sized maps and undefined size maps are supported (unlike CTAP2 commands, which require concise binary encoding, see [CTAP2 section 6](https://fidoalliance.org/specs/fido-v2.0-id-20180227/fido-client-to-authenticator-protocol-v2.0-id-20180227.html#message-encoding) for details)
 The byte string is always block-aligned. Random padding may be used, as CBOR includes length information. ISO padding of 0x80 + 0x00 bytes (used as "pad80") is used by the card itself.
