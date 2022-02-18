@@ -1,12 +1,13 @@
 # FIDO2 JavaCard applet and toolkit
-- FIDO2/CTAP2 utility "[[fido2|FIDO2 command line utility]]" for command line
+- FIDO2/CTAP2 utility "[[fido2|FIDO2 command line utility]]" for command line authenticator introspection
   - easy to use, UNIX style, like [GlobalPlatformPro](https://github.com/martinpaljak/GlobalPlatformPro)
+  - supports `FIDO_2_0` and `FIDO_2_1_PRE` devices (like Yubikeys and X-FIDO applet)
 - FIDO2/CTAP2 Java library
-  - Support for NFC (PC/SC) and HID (USB) transports
-  - Flexible command creation and wire protocol debugging helpers
-  - like libfido2, but in Java :)
-  - Supports working with [[X-FIDO|ExtendedFIDO]] management commands
+  - support for NFC (PC/SC) and HID (USB) transports
+  - flexible CTAP2 command creation and wire protocol debugging helpers
+  - like [libfido2](https://github.com/Yubico/libfido2), but in Java 1.8+ :)
+  - supports working with [[X-FIDO|ExtendedFIDO]] management commands
 - U2F/FIDO2 JavaCard applet with secp256r1 keys support
-  - Usable with any NFC phone (iPhone, Android)
+  - usable with any NFC phone (iPhone, Android)
   - X-FIDO ([[ExtendedFIDO]]) features
   - _WIP: HID interface support on a USB JavaCard token from &lt;undisclosed vendor&gt;_
