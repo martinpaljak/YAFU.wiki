@@ -234,7 +234,10 @@ $ fido2 -l -pin 123456
 Found 1 credentials, 24 slots remaining:
 - lisa@example.com
 ```
-## Available commands
+# X-FIDO commands
+
+
+# Available commands
 ```
 $ fido --help                                                                                                                                                               
 Option                               Description                       
