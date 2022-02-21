@@ -5,7 +5,7 @@
 
 X-FIDO is a NFC FIDO2 authenticator, that contains rules that tweak the way the authentication works for different relying parties.
 
-Those rules, device configuration and registered credentials can be introspected and managed by an authenticated administrator (like organization IT department or end user itself) with vendor-specific CTAP2 commands.
+Those rules, device configuration and registered credentials can be introspected and managed by an authenticated administrator (e.g. organization IT department or end user itself) with vendor-specific CTAP2 commands.
 
 Conceptually, the authenticator exposes its internals via "CBOR-over-[CTAP2](https://en.wikipedia.org/wiki/Client_to_Authenticator_Protocol)" [CRUD (create-read-update-delete)](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) operations.
 
