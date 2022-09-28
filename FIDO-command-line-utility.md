@@ -1,52 +1,75 @@
-# Working with FIDO2/CTAP2 devices from command line
+# Working with FIDO2/U2F devices from command line
 
-> alias fido2="java -jar ~/Downloads/fido2.jar"
+Download `fido.jar` (for all machines with Java 11+) or `fido.exe` for Windows machines from [Release area](https://github.com/martinpaljak/FIDO2/releases)
+
+> alias fido="java -jar ~/Downloads/fido.jar"
+
+Notes:
+- Windows requires administrator rights. UAC is supported, but recommendation is to run the terminal/console as Administrator
+- Linux does not support USB HID device auto-selection, must always specify the device to use.
 
 ## Device selection
 By default attached HID authenticator is used.
 
 To use a NFC reader, use
 
-    fido2 -N [<optional PC/SC reader name>]
+    fido -N [<optional PC/SC reader name>]
 
-If you have multiple readers, list them with `fido2 -N`:
+If you have multiple readers, list them with `fido -N`:
 ```
-$ fido2 -N
+$ fido -N
 PC/SC readers:
 - Yubico YubiKey FIDO+CCID 01
 - Yubico YubiKey FIDO+CCID
 - ACS ACR1252 Dual Reader
 ```
 
-If you have many authenticators, you can specify one with
+If you have many USB HID authenticators, you can specify one with
 
-    fido2 -H <HID device name or serial or index>
+    fido -U <HID device name or serial or index>
 
-If you have multiple FIDO USB tokens connected, list them with `fido2 -H`:
+If you have multiple FIDO USB tokens connected, list them with `fido -U`:
 ```
-$ fido2 -H
-HID devices:
-- Yubico - Yubikey 4 U2F+CCID (0x1050:0x0406)
-- Yubico - YubiKey FIDO+CCID (0x1050:0x0406)
+$ fido -U
+USB HID devices:
+- Solo 4.1.5 (v0.0.0 by SoloKeys, supporting U2F_V2, FIDO_2_0)
+- YubiKey FIDO (v5.5.6 by Yubico, supporting U2F_V2, FIDO_2_0)
+- Yubikey 4 U2F+CCID (v4.3.7 by Yubico, supporting U2F_V2)
 ```
+
+## Working with U2F/FIDO2 combo devices.
+By default FIDO2 is preferred. For combo devices specify `-1`/`--u2f` to force U2F when registering or authenticating.
 
 ## Get authenticator info
 
-    fido2 -i
+    fido -i
 
-Example with a YubiKey 5C Nano:
+Example with a YubiKey FIDO BIO Nano:
 ```
-$ fido2 -i                                                          
+$ fido -U "yubikey fido" -i                                                          
+$ java -jar tool/target/ctap2.jar -i -U "yubikey fido"
+YubiKey FIDO (v5.5.6, [U2F_V2, FIDO_2_0])
 {
-  versions : [ "FIDO_2_0", "FIDO_2_1_PRE" ],
-  extensions : [ "credProtect", "hmac-secret" ],
-  aaguid : "16 ee882879721c491397753dfcce97072a",
+  versions : [ "U2F_V2", "FIDO_2_0", "FIDO_2_1_PRE", "FIDO_2_1" ],
+  extensions : [ "credProtect", "hmac-secret", "largeBlobKey", "credBlob", "minPinLength" ],
+  aaguid : "16 d8522d9f575b486688a9ba99fa02f35b",
   options : {
     rk : true,
     up : true,
+    uv : true,
     plat : false,
+    uvToken : true,
+    alwaysUv : true,
+    credMgmt : true,
+    authnrCfg : true,
+    bioEnroll : true,
     clientPin : true,
-    credentialMgmtPreview : true
+    largeBlobs : true,
+    pinUvAuthToken : true,
+    setMinPINLength : true,
+    makeCredUvNotRqd : false,
+    credentialMgmtPreview : true,
+    userVerificationMgmtPreview : true
   },
   maxMsgSize : 1200,
   pinUvAuthProtocols : [ 2, 1 ],
@@ -60,15 +83,22 @@ $ fido2 -i
     alg : -8,
     type : "public-key"
   } ],
+  maxSerializedLargeBlobArray : 1024,
+  forcePINChange : false,
   minPINLength : 4,
-  firmwareVersion : 328707
+  firmwareVersion : 328966,
+  maxCredBlobLength : 32,
+  maxRPIDsForSetMinPINLength : 1,
+  preferredPlatformUvAttempts : 3,
+  uvModality : 2,
+  remainingDiscoverableCredentials : 23
 }
 ```
 
 With X-FIDO applet over NFC reader:
 
 ```
-$ fido2 -N 1252 -i -debug                                                                                                                                        
+$ fido -N 1252 -i -debug                                                                                                                                        
 SCardConnect("ACS ACR1252 Dual Reader", T=*) -> T=1, 3B8980015343453720000020204A
 A>> T=1 (4+0008) 00A40400 08 A0000006472F0001 00
 A<< (0006+2) (339ms) 5532465F5632 9000
@@ -104,12 +134,12 @@ SCardDisconnect("ACS ACR1252 Dual Reader", true) tx:24/rx:161 in 410ms
 ```
 
 
-## Make a credential
-Use `-m`/`--makeCredential`. It takes an optional parameter in the form of `user@domain`. By default the username part is hashed with SHA-256 to get the user ID. Domain is used as RP ID. They can be specified independently with `--domain <relying party>` and `--uid <uid in hex>`
+## Register / make a credential
+Use `-r`/`--register`. It takes an optional parameter in the form of `user@domain`. By default the username part is hashed with SHA-256 to get the user ID. Domain is used as RP ID or AppID for U2F. FIDO2 UID can be specified with `--uid <uid in hex>`
 
 Here's an example to make a resident credential, store associated public key into `lisa-pubkey.txt` and credential ID into `lisa-credential.txt`
 ```
-$ fido2 -m lisa@example.com -rk -debug -pubkey lisa-pubkey.txt -credential lisa-credential.txt -pin 123456
+$ fido -r lisa@example.com -rk -debug -pubkey lisa-pubkey.txt -credential lisa-credential.txt -pin 123456
 >> authenticatorClientPIN
 {
   pinProtocol : 1,
@@ -191,11 +221,11 @@ Are you there? Make touch!
 }
 ```
 
-## Get assertion with credential
-Use `-g`/`--getAssertion`. Specify the public key with `-pubkey <pubkey file or key in hex>` to verify the assertion. 
+## Authenticate / get assertion with credential
+Use `-a`/`--authenticate`. Specify the public key with `-pubkey <pubkey file or key in hex>` to verify the assertion. Specify the credential to use (if not using discoverable credentials) with `-credential <file or credential in hex>`
 
 ```
-$ fido2 -g lisa@example.com -debug -pubkey lisa-pubkey.txt
+$ fido -a lisa@example.com -debug -pubkey lisa-pubkey.txt
 >> authenticatorGetAssertion
 {
   rpId : "example.com",
@@ -230,12 +260,12 @@ Use `-l`/`--list`. Requires PIN.
 
 Example (-debug omitted for brevity):
 ```
-$ fido2 -l -pin 123456                                  
+$ fido -l -pin 123456                                  
 Found 1 credentials, 24 slots remaining:
 - lisa@example.com
 ```
 # X-FIDO commands
-
+TBD in v0.5/v0.9
 
 # Available commands
 ```
