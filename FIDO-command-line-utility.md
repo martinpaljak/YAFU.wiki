@@ -1,12 +1,12 @@
 # Working with FIDO2/U2F devices from command line
 
-Download `fido.jar` (for all machines with Java 11+) or `fido.exe` for Windows machines from [Release area](https://github.com/martinpaljak/FIDO2/releases)
+Download `fido.jar` (for all machines with Java 17+) or `fido.exe` for Windows machines from [Release area](https://github.com/martinpaljak/FIDO2/releases)
 
 > alias fido="java -jar ~/Downloads/fido.jar"
 
 Notes:
 - Windows requires administrator rights. UAC is supported, but recommendation is to run the terminal/console as Administrator
-- Linux does not support USB HID device auto-selection, must always specify the device to use.
+- Linux does not support USB HID device auto-selection, must always specify the exact device path to use. Communication is also not stable. See #8
 
 ## Device selection
 By default attached HID authenticator is used.
