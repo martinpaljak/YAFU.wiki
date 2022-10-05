@@ -283,42 +283,41 @@ TBD in v0.5/v0.9
 
 # Available commands
 ```
-Option                                  Description                                                                                                                                           ------                                  -----------                       
--1, --u2f                               Force use of U2F                  
--D, --delete <String:                   Delete credential (pre)           
-  user@domain|credential>                                                 
--F, --list-fingerprints                 List fingerprints (pre, WIP)      
--N, --nfc [String: reader]              Use specific NFC reader           
--T, --tcp [String: host:port]           Use APDU over TCP (test)          
--U, --usb [String: device]              Use specific USB HID device       
--V, --version                           Show program version              
--W, --wink                              Wink ;)                           
--a, --authenticate <String: [user@]     Get assertion / authenticate      
-  domain>                                                                 
---blocked <Boolean: true/false>         Block it (X-FIDO)                 
--c, --credential <String: hex/file>     CredentialID                      
---change-pin <String: new PIN>          Set new PIN (FIDO2)               
---debug                                 Show wire traces                  
---disabled <Boolean: true/false>        Disable it (X-FIDO)               
---discoverable, --rk                    Discoverable (FIDO2)              
--h, --help                              Show information about the program
---hmac-secret [String: hex]             Use hmac-secret (FIDO2)           
--i, --info                              Get info (FIDO2)                  
--l, --list-credentials                  List credentials (pre)            
---no-presence, --no-up                  Do not require UP (touch)         
--p, --pin [String: PIN]                 Use PIN (FIDO2)                   
---protect <Integer>                     Use credProtect (FIDO2)           
---pubkey <String: hex/file>             Credential public key             
--r, --register <String: [user@]domain>  Make credential / register        
---uid <String: uid (hex)>               User identifier                   
---uv, --verification                    Do UV (PIN/biometrics)            
--v, --verbose                           Show CBOR messages                
---x-auth <String: secret>               Use admin secret (X-FIDO)         
---x-create <String: type>               Create something (X-FIDO)         
---x-delete <String: type>               Delete something (X-FIDO)         
---x-info                                Show token info (X-FIDO)          
---x-list <String: type>                 List things (X-FIDO)              
---x-read <String: type>                 Read something (X-FIDO)           
---x-update <String: type>               Update something (X-FIDO)         
+Option                                          Description                       
+------                                          -----------                       
+-1, --u2f                                       Force use of U2F                  
+-D, --delete <String: user@domain|credential>   Delete credential (pre)           
+-F, --list-fingerprints                         List fingerprints (pre, WIP)      
+-N, --nfc [String: reader]                      Use specific NFC reader           
+-T, --tcp [String: host:port]                   Use APDU over TCP (test)          
+-U, --usb [String: device]                      Use specific USB HID device       
+-V, --version                                   Show program version              
+-W, --wink                                      Wink ;)                           
+-a, --authenticate <String: [user@]domain>      Get assertion / authenticate      
+--blocked <Boolean: true/false>                 Block it (X-FIDO)                 
+-c, --credential <String: hex/file>             CredentialID                      
+--change-pin <String: new PIN>                  Set new PIN (FIDO2)               
+--debug                                         Show wire traces                  
+--disabled <Boolean: true/false>                Disable it (X-FIDO)               
+--discoverable, --rk                            Discoverable (FIDO2)              
+-h, --help                                      Show information about the program
+--hmac-secret [String: hex]                     Use hmac-secret (FIDO2)           
+-i, --info                                      Get info (FIDO2)                  
+-l, --list-credentials                          List credentials (pre)            
+--no-presence, --no-up                          Do not require UP (touch)         
+-p, --pin [String: PIN]                         Use PIN (FIDO2)                   
+--protect <Integer>                             Use credProtect (FIDO2)           
+--pubkey <String: hex/file>                     Credential public key             
+-r, --register <String: [user@]domain>          Make credential / register        
+--uid <String: uid (hex)>                       User identifier                   
+--uv, --verification                            Do UV (PIN/biometrics)            
+-v, --verbose                                   Show CBOR messages                
+--x-auth <String: secret>                       Use admin secret (X-FIDO)         
+--x-create <String: type>                       Create something (X-FIDO)         
+--x-delete <String: type>                       Delete something (X-FIDO)         
+--x-info                                        Show token info (X-FIDO)          
+--x-list <String: type>                         List things (X-FIDO)              
+--x-read <String: type>                         Read something (X-FIDO)           
+--x-update <String: type>                       Update something (X-FIDO)         
 
 ```
