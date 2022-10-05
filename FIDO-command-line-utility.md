@@ -8,6 +8,14 @@ Notes:
 - Windows requires administrator rights. UAC is supported, but recommendation is to run the terminal/console as Administrator
 - Linux does not support USB HID device auto-selection, must always specify the exact device path to use. Communication is also not stable. See [#8](/martinpaljak/fido2/issues/8)
 
+## Feature overview/status
+- Algorithms supported (creating, using, listing): P-256. Ed25519 is WIP, see [#7](/martinpaljak/fido2/issues/7)
+- Biometric enrolment will be added after v1.0
+### Environment variables:
+- `$FIDO_USB_DEVICE` - default argument for `-U`
+- `$FIDO_NFC_DEVICE` - default argument for `-N`
+- `$FIDO_PIN` - default argument for `-pin`
+- `$CTAP2_TRACE` - set to show exception traces in debug mode
 ## Device selection
 By default attached HID authenticator is used.
 
@@ -26,7 +34,7 @@ PC/SC readers:
 
 If you have many USB HID authenticators, you can specify one with
 
-    fido -U <HID device name or serial or index>
+    fido -U <HID device name or path (Linux)>
 
 If you have multiple FIDO USB tokens connected, list them with `fido -U`:
 ```
@@ -38,7 +46,7 @@ USB HID devices:
 ```
 
 ## Working with U2F/FIDO2 combo devices.
-By default FIDO2 is preferred. For combo devices specify `-1`/`--u2f` to force U2F when registering or authenticating.
+By default FIDO2 is preferred. For combo devices specify `-1`/`--u2f` to force U2F when registering or authenticating. Only a subset of options is supported via U2F.
 
 ## Get authenticator info
 
@@ -47,7 +55,6 @@ By default FIDO2 is preferred. For combo devices specify `-1`/`--u2f` to force U
 Example with a YubiKey FIDO BIO Nano:
 ```
 $ fido -U "yubikey fido" -i                                                          
-$ java -jar tool/target/ctap2.jar -i -U "yubikey fido"
 YubiKey FIDO (v5.5.6, [U2F_V2, FIDO_2_0])
 {
   versions : [ "U2F_V2", "FIDO_2_0", "FIDO_2_1_PRE", "FIDO_2_1" ],
@@ -135,7 +142,7 @@ SCardDisconnect("ACS ACR1252 Dual Reader", true) tx:24/rx:161 in 410ms
 
 
 ## Register / make a credential
-Use `-r`/`--register`. It takes an optional parameter in the form of `user@domain`. By default the username part is hashed with SHA-256 to get the user ID. Domain is used as RP ID or AppID for U2F. FIDO2 UID can be specified with `--uid <uid in hex>`
+Use `-r`/`--register`. It takes parameter in the form of `user@domain`. Domain is used as RP ID or AppID for U2F. FIDO2 UID can be specified with `--uid <uid in hex>` (by default the username part is hashed with SHA-256 to get the user ID)
 
 Here's an example to make a resident credential, store associated public key into `lisa-pubkey.txt` and credential ID into `lisa-credential.txt`
 ```
@@ -264,45 +271,54 @@ $ fido -l -pin 123456
 Found 1 credentials, 24 slots remaining:
 - lisa@example.com
 ```
+
+To delete a credential, specify its ID or try a username@domain pair:
+
+```
+fido -delete lisa@example.com
+```
+
 # X-FIDO commands
 TBD in v0.5/v0.9
 
 # Available commands
 ```
-$ fido --help                                                                                                                                                               
-Option                               Description                       
-------                               -----------                       
--H, --hid [String: device]           Use specific HID device           
--N, --nfc [String: reader]           Use specific NFC reader           
--V, --version                        Show program version              
---blocked <Boolean: true/false>      Block it                          
---change-pin <String: new PIN>       Set new PIN                       
---credential <String: hex>           CredentialID                      
---debug                              Show wire traces                  
---disabled <Boolean: true/false>     Disable it                        
---discoverable, --rk                 Discoverable                      
---domain <String: domain>            Origin/domain of RP               
--g, --getAssertion <String: [user@]  CTAP2: get assertion              
-  domain>                                                              
--h, --help                           Show information about the program
---hmac-secret [String]               hmac-secret                       
--i, --getInfo                        CTAP2: get info                   
--l, --list-credentials               List credentials (pre)            
--m, --makeCredential <String:        CTAP2: make credential            
-  user@domain>                                                         
---no-presence, --no-up               Do not require UP                 
--p, --pin <String: PIN>              Use PIN                           
---protect [Integer]                  Use credProtect                   
---pubkey <String: key>               Credential public key             
---uid <String: uid>                  User identifier                   
---username <String: user>            Username                          
---uv, --verification                 do UV                             
---verbose                            Show CBOR messages                
---x-auth <String: secret>            Use admin secret                  
---x-create <String: type>            Create something                  
---x-delete <String: type>            Delete something                  
---x-info                             Show token info                   
---x-list <String: type>              List things                       
---x-read <String: type>              Read something                    
---x-update <String: type>            Update something            
+Option                                  Description                                                                                                                                           ------                                  -----------                       
+-1, --u2f                               Force use of U2F                  
+-D, --delete <String:                   Delete credential (pre)           
+  user@domain|credential>                                                 
+-F, --list-fingerprints                 List fingerprints (pre, WIP)      
+-N, --nfc [String: reader]              Use specific NFC reader           
+-T, --tcp [String: host:port]           Use APDU over TCP (test)          
+-U, --usb [String: device]              Use specific USB HID device       
+-V, --version                           Show program version              
+-W, --wink                              Wink ;)                           
+-a, --authenticate <String: [user@]     Get assertion / authenticate      
+  domain>                                                                 
+--blocked <Boolean: true/false>         Block it (X-FIDO)                 
+-c, --credential <String: hex/file>     CredentialID                      
+--change-pin <String: new PIN>          Set new PIN (FIDO2)               
+--debug                                 Show wire traces                  
+--disabled <Boolean: true/false>        Disable it (X-FIDO)               
+--discoverable, --rk                    Discoverable (FIDO2)              
+-h, --help                              Show information about the program
+--hmac-secret [String: hex]             Use hmac-secret (FIDO2)           
+-i, --info                              Get info (FIDO2)                  
+-l, --list-credentials                  List credentials (pre)            
+--no-presence, --no-up                  Do not require UP (touch)         
+-p, --pin [String: PIN]                 Use PIN (FIDO2)                   
+--protect <Integer>                     Use credProtect (FIDO2)           
+--pubkey <String: hex/file>             Credential public key             
+-r, --register <String: [user@]domain>  Make credential / register        
+--uid <String: uid (hex)>               User identifier                   
+--uv, --verification                    Do UV (PIN/biometrics)            
+-v, --verbose                           Show CBOR messages                
+--x-auth <String: secret>               Use admin secret (X-FIDO)         
+--x-create <String: type>               Create something (X-FIDO)         
+--x-delete <String: type>               Delete something (X-FIDO)         
+--x-info                                Show token info (X-FIDO)          
+--x-list <String: type>                 List things (X-FIDO)              
+--x-read <String: type>                 Read something (X-FIDO)           
+--x-update <String: type>               Update something (X-FIDO)         
+
 ```
