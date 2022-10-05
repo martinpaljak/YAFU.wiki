@@ -6,7 +6,7 @@ Download `fido.jar` (for all machines with Java 17+) or `fido.exe` for Windows m
 
 Notes:
 - Windows requires administrator rights. UAC is supported, but recommendation is to run the terminal/console as Administrator
-- Linux does not support USB HID device auto-selection, must always specify the exact device path to use. Communication is also not stable. See #8
+- Linux does not support USB HID device auto-selection, must always specify the exact device path to use. Communication is also not stable. See [#8](/martinpaljak/fido2/issues/8)
 
 ## Device selection
 By default attached HID authenticator is used.
