@@ -1,4 +1,8 @@
 # X-FIDO aka Extended FIDO
+TL;DR:
+ - adds _administrator_ to the list of actors/entities: relying party - platform - user - authenticator - **administrator**
+ - adds _rules_ to the list of experience defining factors: relying party requests; user decisions; **administrator set rules**
+
 A traditional FIDO2 (aka WebAuthn) authenticator can be described as "user controlled device with fixed behaviour, where relying party defines the desired tuning of the supported features and where authenticator owner can have a final say about certain aspects (mostly privacy related)". X-FIDO authenticator changes this by adding more traditional "enterprise administration" features, similar to group policy on Windows. Without sacrificing user privacy nor security. Think of this as [CTAP2 Enterprise Attestation](https://fidoalliance.org/specs/fido-v2.1-rd-20210309/#sctn-feature-descriptions-enterp-attstn) and other related CTAP2 features on steroids.
 
 ## X-FIDO core: rules
