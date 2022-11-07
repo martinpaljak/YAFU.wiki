@@ -12,7 +12,7 @@ Conceptually, the authenticator exposes its internals via "CBOR-over-[CTAP2](htt
 ## Features
 - Supports `U2F_V2`, `FIDO_2_0`, parts of `FIDO_2_1_PRE` and parts of `FIDO_2_1` over NFC (ISO-14443-A) and contact interface
 - [hmac-secret](https://fidoalliance.org/specs/fido-v2.0-rd-20180702/fido-client-to-authenticator-protocol-v2.0-rd-20180702.html#sctn-hmac-secret-extension), [credProtect](https://fidoalliance.org/specs/fido-v2.1-rd-20210309/#sctn-credProtect-extension), [credentialMgmtPreview](https://fidoalliance.org/specs/fido-v2.1-rd-20210309/#prototypeAuthenticatorCredentialManagement) and "X-FIDO" extensions
-- Targets JavaCard 3.0.1+
+- Targets JavaCard 3.0.4+
   - G&D SmartCafe Expert 7.0, NXP JCOP3 SECID, others
 
 ## X-FIDO commands
