@@ -1,7 +1,7 @@
 > NOTE: names of fields might change a bit to accommodate "as small as possible, as readable as possible" goals. Meaning of fields is supposed to remain unchanged also in later and extended revisions.
 
 Rules:
-- all readable properties are exposed to administrator after both `get` and `set`
+- all readable properties are echoed back to administrator after both `get` and `set`
 - only document array elements can be removed with `del` (ie elements of `rules` and `credentials`)
 - all MANDATORY fields must be set when writing a document
 - all OPTIONAL fields stay at existing or default values if not set in same document
