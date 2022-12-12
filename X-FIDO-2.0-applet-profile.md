@@ -96,11 +96,11 @@ rules:
   - `{set: config}` has been written (attestation data)
   - GlobalPlatform: SELECTABLE
 - LOCKED
-  - PIN retry count reaches 0 AND pin.destruct==false AND pin.managed==true
-  - GlobalPlatform: CARD_LOCK (is config.gp==true)
+  - PIN retry count reaches 0 AND `pin.destruct=false` AND `pin.managed=true`
+  - GlobalPlatform: CARD_LOCK (is `config.gp=true`)
 - TERMINATED
-  - PIN retry count reaches 0 AND pin.destruct==true
-  - GlobalPlatform: TERMINATED (if config.gp==true)
+  - PIN retry count reaches 0 AND `pin.destruct=true`
+  - GlobalPlatform: TERMINATED (if `config.gp=true`)
 
 ## Minimal config file
 
