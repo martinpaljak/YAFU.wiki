@@ -1,17 +1,23 @@
 # X-FIDO JavaCard applet
 
-
 ## Overview
 
-X-FIDO is a NFC FIDO2/U2F authenticator, that contains rules that tweak the way the authentication works for different relying parties.
+X-FIDO is a configurable NFC FIDO2/U2F authenticator software for JavaCard platforms. In addition to being configurable for the device manufacturer, it contains rules that tweak the way the authentication works for different relying parties.
 
-Those rules, device configuration and registered credentials can be introspected and managed by an authenticated administrator (e.g. organization IT department or end user itself) with vendor-specific CTAP2 commands.
+Those rules, device configuration and registered credentials can be introspected and managed by an authenticated administrator (e.g. organization IT department or end user itself) with vendor-specific CBOR messages.
 
-Conceptually, the authenticator exposes its internals via "CBOR-over-[CTAP2](https://en.wikipedia.org/wiki/Client_to_Authenticator_Protocol)" [CRUD (create-read-update-delete)](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) operations.
+Conceptually, the authenticator exposes its internals via "CBOR-over-APDU", much like web programming these days is "JSON-over-HTTP".
+
+Different APDU interfaces provide different authentication mechanisms for different roles:
+- CTAP2 vendor commands
+- GlobalPlatform secure channel
 
 ## Features
-- Supports `U2F_V2`, `FIDO_2_0`, parts of `FIDO_2_1_PRE` and parts of `FIDO_2_1` over NFC (ISO-14443-A) and contact interface
-- [hmac-secret](https://fidoalliance.org/specs/fido-v2.0-rd-20180702/fido-client-to-authenticator-protocol-v2.0-rd-20180702.html#sctn-hmac-secret-extension), [credProtect](https://fidoalliance.org/specs/fido-v2.1-rd-20210309/#sctn-credProtect-extension), [credentialMgmtPreview](https://fidoalliance.org/specs/fido-v2.1-rd-20210309/#prototypeAuthenticatorCredentialManagement) and "X-FIDO" extensions
+- Supports `U2F_V2`, `FIDO_2_0` (plus parts of `FIDO_2_1_PRE` and `FIDO_2_1`) over NFC (ISO-14443-A) and contact interface
+- Necessary extensions:
+  - [hmac-secret](https://fidoalliance.org/specs/fido-v2.0-rd-20180702/fido-client-to-authenticator-protocol-v2.0-rd-20180702.html#sctn-hmac-secret-extension)
+  - [credProtect](https://fidoalliance.org/specs/fido-v2.1-rd-20210309/#sctn-credProtect-extension)
+  - [credentialMgmtPreview](https://fidoalliance.org/specs/fido-v2.1-rd-20210309/#prototypeAuthenticatorCredentialManagement) and "X-FIDO" extensions
 - Targets JavaCard 3.0.4+
   - G&D SmartCafe Expert 7.0, NXP JCOP3 SECID, others
 
@@ -65,13 +71,13 @@ Commands and responses for XCBOR command are framed as single-element map (CBOR 
 The byte string is always block-aligned. Random padding may be used, as CBOR includes length information. ISO padding of 0x80 + 0x00 bytes (used as "pad80") is used by the card itself.
 
 ## CTAP2 errors to expect during management operations
-The following CTAP2 level errors can be returned:
+The following CTAP2 level errors can be returned by vendor(X)CBOR:
 - CTAP1_ERR_SUCCESS (0x00) - on all commands that don't error
-- CTAP1_ERR_INVALID_COMMAND (0x01) - if the CTAP2 command is not supported (not 0x50 or 0x41)
+- CTAP1_ERR_INVALID_COMMAND (0x01) - if the CTAP2 command is not supported (not 0x50 or 0x51)
 - CTAP1_ERR_INVALID_PARAMETER (0x02) - if the command is otherwise invalid or does not have payload
 - CTAP1_ERR_INVALID_LENGTH (0x03) - if the length of XCBOR payload is not block-aligned TODO: replace with CTR mode?
 - CTAP2_ERR_CBOR_UNEXPECTED_TYPE (0x11) - if the CBOR payload contains unspported format (like 8 byte unsigned integer where 4 byte is expected or parameter expected to be byte string is of different type)
 - CTAP2_ERR_INVALID_CBOR (0x12) - if the CBOR payload contains errors (not valid CBOR)
 - CTAP2_ERR_MISSING_PARAMETER (0x14) - if the CBOR payload does not contain needed parameter
-- CTAP2_ERR_LIMIT_EXCEEDED (0x15) - if the reading command indexes unavailable items
-- CTAP2_ERR_OPERATION_DENIED (0x27) - if the command was sent as CBOR but requires XCBOR
+- CTAP2_ERR_LIMIT_EXCEEDED (0x15) - if a reading command indexes unavailable items
+- CTAP2_ERR_OPERATION_DENIED (0x27) - if the command authentication fails
