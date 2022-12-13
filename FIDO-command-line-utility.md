@@ -7,15 +7,18 @@ Download `fido.jar` (for all machines with Java 17+) or `fido.exe` for Windows m
 Notes:
 - Windows requires administrator rights. UAC is supported, but recommendation is to run the terminal/console as Administrator
 - Linux does not support USB HID device auto-selection, must always specify the exact device path to use. Communication is also not stable. See [#8](/martinpaljak/fido2/issues/8)
+- macOS requires Intel Java also on Apple Silicon machines, due to hid4java/hidapi architecture. See [#8](/martinpaljak/fido2/issues/8)
 
 ## Feature overview/status
-- Algorithms supported (creating, using, listing): P-256. Ed25519 is WIP, see [#7](/martinpaljak/fido2/issues/7)
+- Algorithms supported (creating, using, listing): P-256, Ed25519
 - Biometric enrolment will be added after v1.0
+
 ### Environment variables:
 - `$FIDO_USB_DEVICE` - default argument for `-U`
 - `$FIDO_NFC_DEVICE` - default argument for `-N`
 - `$FIDO_PIN` - default argument for `-pin`
-- `$CTAP2_TRACE` - set to show exception traces in debug mode
+- `$FIDO_TRACE` - set to `true` to show exception traces in debug mode
+
 ## Device selection
 By default attached HID authenticator is used.
 
@@ -279,45 +282,113 @@ fido -delete lisa@example.com
 ```
 
 # X-FIDO commands
-TBD in v0.5/v0.9
+Commands can be generalized for all other objects/documents described in profile.
+
+Get PIN config (the `pin` document):
+
+```
+$ fido -G pin
+CBOR >>>
+{
+  get : "pin"
+}
+CBOR <<<
+{
+  pin : {
+    managed : false,
+    change : false,
+    destruct : false,
+    tries : 8,
+    policy : {
+      min : 4,
+      max : 63,
+      allow_lower : true,
+      require_lower : false,
+      allow_upper : true,
+      require_upper : false,
+      allow_number : true,
+      require_number : false,
+      allow_special : true,
+      require_special : false
+    }
+  }
+}
+```
+
+Set `pin.change` to `true`
+
+```
+$ fido -T localhost:3333 -S pin.change=true # OR -S '{pin: {change: true}}'
+CBOR >>>
+{
+  set : {
+    pin : {
+      change : true
+    }
+  }
+}
+CBOR <<<
+{
+  pin : {
+    managed : false,
+    change : true,
+    destruct : false,
+    tries : 8,
+    policy : {
+      min : 4,
+      max : 63,
+      allow_lower : true,
+      require_lower : false,
+      allow_upper : true,
+      require_upper : false,
+      allow_number : true,
+      require_number : false,
+      allow_special : true,
+      require_special : false
+    }
+  }
+}
+```
+
 
 # Available commands
 ```
-Option                                          Description                       
-------                                          -----------                       
--1, --u2f                                       Force use of U2F                  
--D, --delete <String: user@domain|credential>   Delete credential (pre)           
--F, --list-fingerprints                         List fingerprints (pre, WIP)      
--N, --nfc [String: reader]                      Use specific NFC reader           
--T, --tcp [String: host:port]                   Use APDU over TCP (test)          
--U, --usb [String: device]                      Use specific USB HID device       
--V, --version                                   Show program version              
--W, --wink                                      Wink ;)                           
--a, --authenticate <String: [user@]domain>      Get assertion / authenticate      
---blocked <Boolean: true/false>                 Block it (X-FIDO)                 
--c, --credential <String: hex/file>             CredentialID                      
---change-pin <String: new PIN>                  Set new PIN (FIDO2)               
---debug                                         Show wire traces                  
---disabled <Boolean: true/false>                Disable it (X-FIDO)               
---discoverable, --rk                            Discoverable (FIDO2)              
--h, --help                                      Show information about the program
---hmac-secret [String: hex]                     Use hmac-secret (FIDO2)           
--i, --info                                      Get info (FIDO2)                  
--l, --list-credentials                          List credentials (pre)            
---no-presence, --no-up                          Do not require UP (touch)         
--p, --pin [String: PIN]                         Use PIN (FIDO2)                   
---protect <Integer>                             Use credProtect (FIDO2)           
---pubkey <String: hex/file>                     Credential public key             
--r, --register <String: [user@]domain>          Make credential / register        
---uid <String: uid (hex)>                       User identifier                   
---uv, --verification                            Do UV (PIN/biometrics)            
--v, --verbose                                   Show CBOR messages                
---x-auth <String: secret>                       Use admin secret (X-FIDO)         
---x-create <String: type>                       Create something (X-FIDO)         
---x-delete <String: type>                       Delete something (X-FIDO)         
---x-info                                        Show token info (X-FIDO)          
---x-list <String: type>                         List things (X-FIDO)              
---x-read <String: type>                         Read something (X-FIDO)           
---x-update <String: type>                       Update something (X-FIDO)         
+$ fido --help
+Option                                           Description                       
+------                                           -----------                       
+-1, --u2f                                        Force use of U2F                  
+-D, --del, --x-del <String: msg>                 Send {del: ...}                   
+-G, --get, --x-get <String: msg>                 Send {get: ...}                   
+-N, --nfc [String: reader]                       Use specific NFC reader           
+-S, --set, --x-set <String: msg>                 Send {set: ...}                   
+-T, --tcp [String: host:port]                    Use APDU over TCP (test)          
+-U, --usb [String: name/path]                    Use specific USB HID device       
+-V, --version                                    Show program version              
+-W, --wink                                       Wink ;)                           
+-a, --authenticate <String: [user@]domain>       Get assertion / authenticate      
+-c, --credential <String: hex/b64url/file>       Credential ID                     
+--cdh, --client-data-hash <String: hex/b64url>   Client data hash                  
+--change-pin <String: new PIN>                   Set new PIN (FIDO2)               
+-d, --debug                                      Show wire traces                  
+--discoverable, --rk                             Discoverable (FIDO2)              
+--ed25519                                        Use Ed25519 keys                  
+-h, --help                                       Show information about the program
+--hmac-secret [String: hex]                      Use hmac-secret (FIDO2)           
+-i, --info                                       Get info (FIDO2)                  
+--k256, --secp256k1                              Use Bitcoin keys                  
+-l, --list-credentials                           List credentials (pre)            
+--no-presence, --no-up                           Do not require UP (touch)         
+-p, --pin [String: PIN]                          Use PIN (FIDO2)                   
+--p256, --secp256r1                              Use P-256 keys                    
+--protect <Integer>                              Use credProtect (FIDO2)           
+--pubkey <String: value/file>                    Credential public key             
+-r, --register <String: [user@]domain>           Make credential / register        
+--uid <String: value/file>                       User identifier                   
+--uv, --verification                             Do UV (PIN/biometrics)            
+-v, --verbose                                    Show CBOR messages                
+--x-auth-gp-key <String: hex/file>               Use GP key                        
+--x-auth-key <String: hex/file>                  Use key for auth                  
+--x-auth-origin <String: domain>                 Use origin for auth               
 
+More information: https://github.com/martinpaljak/FIDO2
 ```
