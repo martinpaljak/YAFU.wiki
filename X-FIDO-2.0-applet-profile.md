@@ -91,20 +91,6 @@ rules:
 - Two roles: (M)anufacturer (administrator/manager) and (O)wner
 - One communication channel: Global Platform SCP against FIDO application (AID A0000006472F0001) with APDU `0x80430000<LEN><CBOR>` wrapped into secure channel according to GPC 2.3.1 section 11.1.5 (APDU Message and Data Length)
 
-## Lifecycles
-- INSTALLED
-  - Applet has been loaded to the chip. All commands until CONFIGURED state are assumed to be with (M)anufacturer role
-  - GlobalPlatform: SELECTABLE
-- CONFIGURED
-  - `{set: config}` has been written (attestation data)
-  - GlobalPlatform: SELECTABLE
-- LOCKED
-  - `pin.tries` reaches 0 AND `pin.destruct=false` AND `pin.managed=true`
-  - GlobalPlatform: CARD_LOCKED (if `config.gp=true`)
-- TERMINATED
-  - `pin.tries` reaches 0 AND `pin.destruct=true`
-  - GlobalPlatform: TERMINATED (if `config.gp=true`)
-
 ## Minimal config file
 
 ```yaml
