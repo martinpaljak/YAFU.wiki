@@ -12,3 +12,7 @@
 ## O(wner)
   - Cardowner
   - Represented by a PIN (or biometrics, ...)
+
+----
+See also:
+- https://github.com/martinpaljak/FIDO2/wiki/X-FIDO-message-authentication-and-secure-channels
