@@ -85,8 +85,11 @@ rules:
 - changing pin.destruct from true to false is DESTRUCTIVE (erases all credentials by re-generating K.MASTER)
 
 ## Roles and messaging channel(s)
+- From
+  - https://github.com/martinpaljak/FIDO2/wiki/X-FIDO-roles
+  - https://github.com/martinpaljak/FIDO2/wiki/X-FIDO-message-authentication-and-secure-channels
 - Two roles: (M)anufacturer (administrator/manager) and (O)wner
-- One communication channel: Global Platform SCP against FIDO application (AID A0000006472F0001) with APUD `0x80430000<LEN><CBOR>` wrapped into secure channel according to GPC 2.3.1 section 11.1.5 (APDU Message and Data Length)
+- One communication channel: Global Platform SCP against FIDO application (AID A0000006472F0001) with APDU `0x80430000<LEN><CBOR>` wrapped into secure channel according to GPC 2.3.1 section 11.1.5 (APDU Message and Data Length)
 
 ## Lifecycles
 - INSTALLED
