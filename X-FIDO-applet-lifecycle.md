@@ -1,4 +1,4 @@
-## Lifecycles
+## Lifecycle states
 - INSTALLED
   - Applet has been loaded to the chip. All commands until CONFIGURED state are assumed to be with (M)anufacturer role, even if unauthenticated
   - GlobalPlatform: SELECTABLE
