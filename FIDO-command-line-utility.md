@@ -53,7 +53,7 @@ By default FIDO2 is preferred. For combo devices specify `-1`/`--u2f` to force U
 
     fido -i
 
-Example with a YubiKey FIDO BIO Nano:
+Example with a YubiKey FIDO BIO:
 ```
 $ fido -U "yubikey fido" -i                                                          
 YubiKey FIDO (v5.5.6, [U2F_V2, FIDO_2_0])
@@ -102,45 +102,6 @@ YubiKey FIDO (v5.5.6, [U2F_V2, FIDO_2_0])
   remainingDiscoverableCredentials : 23
 }
 ```
-
-With X-FIDO applet over NFC reader:
-
-```
-$ fido -N 1252 -i -debug                                                                                                                                        
-SCardConnect("ACS ACR1252 Dual Reader", T=*) -> T=1, 3B8980015343453720000020204A
-A>> T=1 (4+0008) 00A40400 08 A0000006472F0001 00
-A<< (0006+2) (339ms) 5532465F5632 9000
->> authenticatorGetInfo
-A>> T=1 (4+0001) 80100000 000001 04 0000
-A<< (0177+2) (37ms) 00AC0183665532465F5632684649444F5F325F306C4649444F5F325F315F50524502826B6372656450726F746563746B686D61632D7365637265740350AC5EBF97149E4B1C977300DB72D399E204A662726BF5627570F5627576F464706C6174F469636C69656E7450696EF47563726564656E7469616C4D676D7450726576696577F50519025806810107080818400981636E66630A81A263616C672664747970656A7075626C69632D6B65790D060E0D 9000
-<< CTAP1_ERR_SUCCESS
-{
-  versions : [ "U2F_V2", "FIDO_2_0", "FIDO_2_1_PRE" ],
-  extensions : [ "credProtect", "hmac-secret" ],
-  aaguid : "16 ac5ebf97149e4b1c977300db72d399e2",
-  options : {
-    rk : true,
-    up : true,
-    uv : false,
-    plat : false,
-    clientPin : false,
-    credentialMgmtPreview : true
-  },
-  maxMsgSize : 600,
-  pinUvAuthProtocols : [ 1 ],
-  maxCredentialCountInList : 8,
-  maxCredentialIdLength : 64,
-  transports : [ "nfc" ],
-  algorithms : [ {
-    alg : -7,
-    type : "public-key"
-  } ],
-  minPINLength : 6,
-  firmwareVersion : 13
-}
-SCardDisconnect("ACS ACR1252 Dual Reader", true) tx:24/rx:161 in 410ms
-```
-
 
 ## Register / make a credential
 Use `-r`/`--register`. It takes parameter in the form of `user@domain`. Domain is used as RP ID or AppID for U2F. FIDO2 UID can be specified with `--uid <uid in hex>` (by default the username part is hashed with SHA-256 to get the user ID)
