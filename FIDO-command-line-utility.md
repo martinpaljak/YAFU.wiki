@@ -281,86 +281,13 @@ To delete a credential, specify its ID or try a username@domain pair:
 fido -delete lisa@example.com
 ```
 
-# X-FIDO commands
-Commands can be generalized for all other objects/documents described in profile.
-
-Get PIN config (the `pin` document):
-
-```
-$ fido -G pin
-CBOR >>>
-{
-  get : "pin"
-}
-CBOR <<<
-{
-  pin : {
-    managed : false,
-    change : false,
-    destruct : false,
-    tries : 8,
-    policy : {
-      min : 4,
-      max : 63,
-      allow_lower : true,
-      require_lower : false,
-      allow_upper : true,
-      require_upper : false,
-      allow_number : true,
-      require_number : false,
-      allow_special : true,
-      require_special : false
-    }
-  }
-}
-```
-
-Set `pin.change` to `true`
-
-```
-$ fido -T localhost:3333 -S pin.change=true # OR -S '{pin: {change: true}}'
-CBOR >>>
-{
-  set : {
-    pin : {
-      change : true
-    }
-  }
-}
-CBOR <<<
-{
-  pin : {
-    managed : false,
-    change : true,
-    destruct : false,
-    tries : 8,
-    policy : {
-      min : 4,
-      max : 63,
-      allow_lower : true,
-      require_lower : false,
-      allow_upper : true,
-      require_upper : false,
-      allow_number : true,
-      require_number : false,
-      allow_special : true,
-      require_special : false
-    }
-  }
-}
-```
-
-
 # Available commands
 ```
 $ fido --help
 Option                                           Description                       
 ------                                           -----------                       
 -1, --u2f                                        Force use of U2F                  
--D, --del, --x-del <String: msg>                 Send {del: ...}                   
--G, --get, --x-get <String: msg>                 Send {get: ...}                   
 -N, --nfc [String: reader]                       Use specific NFC reader           
--S, --set, --x-set <String: msg>                 Send {set: ...}                   
 -T, --tcp [String: host:port]                    Use APDU over TCP (test)          
 -U, --usb [String: name/path]                    Use specific USB HID device       
 -V, --version                                    Show program version              
@@ -386,9 +313,6 @@ Option                                           Description
 --uid <String: value/file>                       User identifier                   
 --uv, --verification                             Do UV (PIN/biometrics)            
 -v, --verbose                                    Show CBOR messages                
---x-auth-gp-key <String: hex/file>               Use GP key                        
---x-auth-key <String: hex/file>                  Use key for auth                  
---x-auth-origin <String: domain>                 Use origin for auth               
 
 More information: https://github.com/martinpaljak/FIDO2
 ```
