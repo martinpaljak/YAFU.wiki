@@ -6,8 +6,6 @@ Download `fido.jar` (for all machines with Java 17+) or `fido.exe` for Windows m
 
 Notes:
 - Windows requires administrator rights. UAC is supported, but recommendation is to run the terminal/console as Administrator
-- Linux does not support USB HID device auto-selection, must always specify the exact device path to use. Communication is also not stable. See [#8](/martinpaljak/fido2/issues/8)
-- macOS requires Intel Java also on Apple Silicon machines, due to hid4java/hidapi architecture. See [#8](/martinpaljak/fido2/issues/8)
 
 ## Feature overview/status
 - Algorithms supported (creating, using, listing): P-256, Ed25519
