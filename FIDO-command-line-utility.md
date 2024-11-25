@@ -1,8 +1,8 @@
 # Working with FIDO2/U2F devices from command line
 
-Download `fido.jar` (for all machines with Java 17+) or `fido.exe` for Windows machines from [Release area](https://github.com/martinpaljak/FIDO2/releases)
+Download `yafu.jar` (for all machines with Java 17+) or `yafu.exe` for Windows machines from [Release area](https://github.com/martinpaljak/FIDO2/releases)
 
-> alias fido="java -jar ~/Downloads/fido.jar"
+> alias yafu="java -jar ~/Downloads/yafu.jar"
 
 Notes:
 - Windows requires administrator rights. UAC is supported, but recommendation is to run the terminal/console as Administrator
@@ -22,11 +22,11 @@ By default attached HID authenticator is used.
 
 To use a NFC reader, use
 
-    fido -N [<optional PC/SC reader name>]
+    yafu -N [<optional PC/SC reader name>]
 
-If you have multiple readers, list them with `fido -N`:
+If you have multiple readers, list them with `yafu -N`:
 ```
-$ fido -N
+$ yafu -N
 PC/SC readers:
 - Yubico YubiKey FIDO+CCID 01
 - Yubico YubiKey FIDO+CCID
@@ -35,11 +35,11 @@ PC/SC readers:
 
 If you have many USB HID authenticators, you can specify one with
 
-    fido -U <HID device name or path (Linux)>
+    yafu -U <HID device name or path (Linux)>
 
 If you have multiple FIDO USB tokens connected, list them with `fido -U`:
 ```
-$ fido -U
+$ yafu -U
 USB HID devices:
 - Solo 4.1.5 (v0.0.0 by SoloKeys, supporting U2F_V2, FIDO_2_0)
 - YubiKey FIDO (v5.5.6 by Yubico, supporting U2F_V2, FIDO_2_0)
@@ -51,11 +51,11 @@ By default FIDO2 is preferred. For combo devices specify `-1`/`--u2f` to force U
 
 ## Get authenticator info
 
-    fido -i
+    yafu -i
 
 Example with a YubiKey FIDO BIO:
 ```
-$ fido -U "yubikey fido" -i                                                          
+$ yafu -U "yubikey fido" -i                                                          
 YubiKey FIDO (v5.5.6, [U2F_V2, FIDO_2_0])
 {
   versions : [ "U2F_V2", "FIDO_2_0", "FIDO_2_1_PRE", "FIDO_2_1" ],
@@ -108,7 +108,7 @@ Use `-r`/`--register`. It takes parameter in the form of `user@domain`. Domain i
 
 Here's an example to make a resident credential, store associated public key into `lisa-pubkey.txt` and credential ID into `lisa-credential.txt`
 ```
-$ fido -r lisa@example.com -rk -debug -pubkey lisa-pubkey.txt -credential lisa-credential.txt -pin 123456
+$ yafu -r lisa@example.com -rk -debug -pubkey lisa-pubkey.txt -credential lisa-credential.txt -pin 123456
 >> authenticatorClientPIN
 {
   pinProtocol : 1,
@@ -194,7 +194,7 @@ Are you there? Make touch!
 Use `-a`/`--authenticate`. Specify the public key with `-pubkey <pubkey file or key in hex>` to verify the assertion. Specify the credential to use (if not using discoverable credentials) with `-credential <file or credential in hex>`
 
 ```
-$ fido -a lisa@example.com -debug -pubkey lisa-pubkey.txt
+$ yafu -a lisa@example.com -debug -pubkey lisa-pubkey.txt
 >> authenticatorGetAssertion
 {
   rpId : "example.com",
@@ -229,7 +229,7 @@ Use `-l`/`--list`. Requires PIN.
 
 Example (-debug omitted for brevity):
 ```
-$ fido -l -pin 123456                                  
+$ yafu -l -pin 123456                                  
 Found 1 credentials, 24 slots remaining:
 - lisa@example.com
 ```
@@ -237,12 +237,12 @@ Found 1 credentials, 24 slots remaining:
 To delete a credential, specify its ID or try a username@domain pair:
 
 ```
-fido -delete lisa@example.com
+yafu -delete lisa@example.com
 ```
 
 # Available commands
 ```
-$ fido --help
+$ yafu --help
 Option                                           Description                       
 ------                                           -----------                       
 -1, --u2f                                        Force use of U2F                  
