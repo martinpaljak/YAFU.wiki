@@ -1,5 +1,5 @@
 # FIDO2 toolkit
-- FIDO2/CTAP2/U2F utility "[[fido|FIDO command line utility]]" for command line authenticator introspection
+- FIDO2/CTAP2/U2F utility "[[yafu|YAFU command line utility]]" for command line authenticator introspection
   - easy to use, UNIX style, like [GlobalPlatformPro](https://github.com/martinpaljak/GlobalPlatformPro)
   - supports `U2F_V2`, `FIDO_2_0` and `FIDO_2_1_PRE` devices
 - FIDO2/CTAP2/U2F Java library
