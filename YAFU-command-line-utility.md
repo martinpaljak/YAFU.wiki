@@ -1,6 +1,6 @@
 # Working with FIDO2/U2F devices from command line
 
-Download `yafu.jar` (for all machines with Java 17+) or `yafu.exe` for Windows machines from [Release area](https://github.com/martinpaljak/FIDO2/releases)
+Download `yafu.jar` (for all machines with Java 21+) or `yafu.exe` for Windows machines from [Release area](https://github.com/martinpaljak/FIDO2/releases)
 
 > alias yafu="java -jar ~/Downloads/yafu.jar"
 

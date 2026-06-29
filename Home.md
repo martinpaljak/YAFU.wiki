@@ -5,4 +5,4 @@
 - FIDO2/CTAP2/U2F Java library
   - support for NFC (PC/SC) and USB (HID) and TCP (test tools) transports
   - flexible CTAP2 command creation and wire protocol debugging helpers
-  - like [libfido2](https://github.com/Yubico/libfido2), but in Java 17+ :)
+  - like [libfido2](https://github.com/Yubico/libfido2), but in Java 21+ :)
